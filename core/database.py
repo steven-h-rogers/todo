@@ -23,7 +23,7 @@ def get_readwrite_db() -> Generator[Session, None, None]:
         yield session
 
 def get_readonly_db() -> Generator[Session, None, None]:
-    with ReadOnlySessionLocal as session:
+    with ReadOnlySessionLocal() as session:
         yield session
 
 AdminDB = Annotated[Session, Depends(get_admin_db)]
