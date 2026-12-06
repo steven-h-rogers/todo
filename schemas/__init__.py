@@ -1,0 +1,1 @@
+"""Where pydantic model definition for database interaction per table/operation occurs"""
