@@ -168,9 +168,7 @@ def test_readonly_can_read_task_groups_from_user(readonly_session):
         assert user3_tasks.priority_lvl == 5
         assert user3_tasks.is_complete == True
 
-
-
-
+# TODO: add tests for sessions
     
 
 
