@@ -10,3 +10,10 @@ CREATE TABLE IF NOT EXISTS session(
   revoked_at            TIMESTAMPTZ
 );
 """
+from typing import Optional
+from models.db import Base
+from sqlalchemy import UUID, func, ForeignKey, CheckConstraint, Text, CHAR
+from sqlalchemy.orm import mapped_column, Mapped, relationship
+from sqlalchemy.dialects.postgresql import UUID
+from datetime import datetime
+from uuid import UUID

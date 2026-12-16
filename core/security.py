@@ -13,13 +13,14 @@ def hash_password(password: str) -> str:
 def verify_hash(password_hash:str, password:str) -> bool:
     try:
         return ph.verify(password_hash, password)
-    except Exception:
+    except Exception as e:
+        print(e)
         return False
 
 """generate a token to be used in creating a session"""
 def generate_session_token(length:int =32) -> str:
     return secrets.token_urlsafe(length)
 
-
+"""encrypt a token using sha256"""
 def encrypt_session_token(token:str) -> str:
     return sha256(token.encode()).hexdigest()
