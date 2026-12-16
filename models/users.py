@@ -9,6 +9,7 @@ from models.db import Base
 
 if TYPE_CHECKING:
     from models.task_group import TaskGroup
+    from models.session import Session
 
 
 # TODO: make sure to validate pwd_hash and email in schema
@@ -21,6 +22,7 @@ class User(Base):
     created_at : Mapped[datetime.datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now()) 
 
     task_groups: Mapped[List["TaskGroup"]] = relationship("TaskGroup", back_populates="user", cascade="all, delete-orphan", passive_deletes=True)
+    session: Mapped["Session"] = relationship("Session", back_populates="session", cascade="all, delete-orphan")
 
     __table_args__ = (
         CheckConstraint("char_length(usr_name) <= 63", name="check_usr_name_length"),
