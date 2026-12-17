@@ -1,6 +1,7 @@
 from pydantic import BaseModel, EmailStr, SecretStr, Field
 
-# TODO: consider using a hybrid approach with both Annotated and Field to comply with DRY principles
+# TODO: consider using a hybrid approach with both Annotated and Field to comply with DRY principles'
+# Or just ditch the subclasses and have one class for request and db that has validators attached to guarantee that email or username was provided
 
 
 ### LOG IN ###

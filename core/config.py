@@ -58,4 +58,4 @@ class Config(BaseSettings):
 
 
 # ! To use this class, import this instance
-config = Config()
+config = Config() # pyright: ignore[reportCallIssue]
