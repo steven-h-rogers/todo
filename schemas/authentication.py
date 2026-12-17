@@ -1,5 +1,7 @@
 from pydantic import BaseModel, EmailStr, SecretStr, Field
 
+# TODO: consider using a hybrid approach with both Annotated and Field to comply with DRY principles
+
 
 ### LOG IN ###
 class LoginRequestBase(BaseModel):
