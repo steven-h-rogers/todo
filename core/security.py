@@ -22,5 +22,5 @@ def generate_session_token(length:int =32) -> str:
     return secrets.token_urlsafe(length)
 
 """encrypt a token using sha256"""
-def encrypt_session_token(token:str) -> str:
+def hash_session_token(token:str) -> str:
     return sha256(token.encode()).hexdigest()
