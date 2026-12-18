@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, SecretStr, Field
+from pydantic import BaseModel, EmailStr, SecretStr, model_validator, Field
 
 # TODO: consider using a hybrid approach with both Annotated and Field to comply with DRY principles'
 # Or just ditch the subclasses and have one class for request and db that has validators attached to guarantee that email or username was provided
@@ -6,21 +6,23 @@ from pydantic import BaseModel, EmailStr, SecretStr, Field
 
 ### LOG IN ###
 class LoginRequestBase(BaseModel):
-    """data that will be sent to server regardless of if user logs in with email or username"""
+    """data that will be received by server regardless of if user logs in with email or username"""
 
-    password: str = Field(description="plaintext user password (sent to server)")
+    password: str = Field(
+        max_length=511, description="plaintext user password (sent to server)"
+    )
 
 
 class EmailLoginRequest(LoginRequestBase):
     """in case user logs in using email"""
 
-    email: EmailStr
+    email: EmailStr = Field(min_length=3, max_length=320)
 
 
 class UsernameLoginRequest(LoginRequestBase):
     """in case user logs in using username"""
 
-    username: str
+    username: str = Field(min_length=1, max_length=63)
 
 
 class LoginDBBase(BaseModel):
@@ -34,7 +36,7 @@ class LoginDBBase(BaseModel):
 class EmailLoginDB(LoginDBBase):
     """in case user logs in using email"""
 
-    email: EmailStr
+    email: EmailStr = Field()
 
 
 class UsernameLoginDB(LoginDBBase):
