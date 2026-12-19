@@ -1,67 +1,70 @@
 from pydantic import BaseModel, EmailStr, SecretStr, model_validator, Field
+from typing import Annotated
 
-# TODO: consider using a hybrid approach with both Annotated and Field to comply with DRY principles'
-# Or just ditch the subclasses and have one class for request and db that has validators attached to guarantee that email or username was provided
+Email = Annotated[EmailStr, Field(min_length=3, max_length=320)]
+Username = Annotated[str, Field(min_length=1, max_length=63)]
+Password = Annotated[
+    str, Field(min_length=8, max_length=64, description="plaintext user password")
+]
+PasswordHash = Annotated[
+    SecretStr, Field(max_length=511, description="argon2 hashed password")
+]
 
 
-### LOG IN ###
+### LOG IN SERVER REQUEST###
 class LoginRequestBase(BaseModel):
     """data that will be received by server regardless of if user logs in with email or username"""
 
-    password: str = Field(
-        max_length=511, description="plaintext user password (sent to server)"
-    )
+    password: Password
 
 
 class EmailLoginRequest(LoginRequestBase):
     """in case user logs in using email"""
 
-    email: EmailStr = Field(min_length=3, max_length=320)
+    email: Email
 
 
 class UsernameLoginRequest(LoginRequestBase):
     """in case user logs in using username"""
 
-    username: str = Field(min_length=1, max_length=63)
+    username: Username
 
 
+###LOG IN DATABASE REQUEST###
 class LoginDBBase(BaseModel):
     """data that will be sent to the db regardless of if user logs in with email or username"""
 
-    password_hash: SecretStr = Field(
-        description="argon2 hashed user password (sent to database)"
-    )
+    password_hash: PasswordHash
 
 
 class EmailLoginDB(LoginDBBase):
     """in case user logs in using email"""
 
-    email: EmailStr = Field()
+    email: Email
 
 
 class UsernameLoginDB(LoginDBBase):
     """in case user logs in using username"""
 
-    username: str
+    username: Username
 
 
-### SIGN UP ###
+### SIGN UP SERVER REQUEST###
 class SignUpBase(BaseModel):
     """data that will go both to the server and the database"""
 
-    email: EmailStr = Field(description="unique email")
-    username: str = Field(description="unique username")
+    email: Email
+    username: Username
 
 
 class SignUpRequest(SignUpBase):
     """incoming data to the server"""
 
-    password: str = Field(description="plaintext user password (sent to server)")
+    password: Password
 
 
+###SIGN UP DATABASE REQUEST###
 class SignUpDB(SignUpBase):
     """data that will be input into the database"""
 
-    password_hash: str = Field(
-        description="argon2 hashed user password (sent to database)"
-    )
+    password_hash: PasswordHash
